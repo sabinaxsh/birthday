@@ -483,7 +483,46 @@ p {
   }
 }
 
+.photo-card:nth-child(1)::before {
+  content: "CONFIDENTIAL";
+  position: absolute;
+  top: 22px;
+  left: -8px;
+  z-index: 2;
+  color: #8e3038;
+  border: 2px solid #8e3038;
+  padding: 5px 9px;
+  font-family: monospace;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  transform: rotate(-12deg);
+  opacity: .85;
+}
 
+.photo-card:nth-child(3)::before {
+  content: "DO NOT DISTRIBUTE";
+  position: absolute;
+  top: 22px;
+  right: -8px;
+  z-index: 2;
+  color: #8e3038;
+  border: 2px solid #8e3038;
+  padding: 5px 7px;
+  font-family: monospace;
+  font-size: 8px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  transform: rotate(10deg);
+  opacity: .85;
+}
+.photo-card:nth-child(2) img {
+  filter: sepia(25%) contrast(1.08);
+}
+
+.photo-card:nth-child(4) img {
+  filter: grayscale(12%) sepia(18%) contrast(1.05);
+}
 </style>
 </head>
 
