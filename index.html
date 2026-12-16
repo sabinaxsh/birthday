@@ -550,6 +550,91 @@ p {
   line-height: 1.4;
 }
 
+.letter-scene {
+  margin: 45px auto 35px;
+  text-align: center;
+}
+
+.envelope {
+  width: 190px;
+  height: 125px;
+  margin: 0 auto;
+  position: relative;
+  cursor: pointer;
+  background: #d8c4a4;
+  border: 1px solid #a58b69;
+  box-shadow: 0 12px 30px #0008;
+  transition: transform .4s ease, box-shadow .4s ease;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #c8ad8a;
+  clip-path: polygon(0 0, 50% 60%, 100% 0);
+}
+
+.envelope::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #e6d5b9;
+  clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+}
+
+.envelope:hover {
+  transform: translateY(-7px) rotate(-2deg);
+  box-shadow: 0 18px 35px #000b;
+}
+
+.envelope-seal {
+  position: absolute;
+  z-index: 2;
+  top: 43%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #79243d;
+  color: #eadcc4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 17px;
+  box-shadow: 0 3px 8px #0006;
+}
+
+.letter {
+  background: #e8dfcf;
+  color: #49382d;
+  max-width: 600px;
+  margin: 30px auto;
+  padding: 35px;
+  text-align: left;
+  box-shadow: 0 12px 35px #0008;
+  border: 1px solid #c9b99e;
+}
+
+.letter-stamp {
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #8e3038;
+  text-align: center;
+  margin-bottom: 28px;
+  border-bottom: 1px solid #c9b99e;
+  padding-bottom: 15px;
+}
+
+@media (max-width: 500px) {
+  .letter {
+    padding: 23px;
+  }
+}
+
 </style>
 </head>
 
@@ -711,35 +796,50 @@ p {
 </section>
 
 <!-- LETTER -->
+
 <section class="page" id="page4">
-  <div class="eyebrow">...очень интимное </div>
+  <div class="eyebrow">...очень интимное</div>
+
   <h2>Письмо <br>для <em>тебя.</em></h2>
+
   <p>
     Содержит в себе немного.<br>
     Не для лишних глаз.
   </p>
 
-  <div class="envelope" onclick="openLetter()"></div>
-  <p class="small">Нажми на конвертик </p>
+  <div class="letter-scene">
+    <div class="envelope" onclick="openLetter()">
+      <span class="envelope-seal">♥</span>
+    </div>
+    <p class="small">Нажми на конвертик</p>
+  </div>
 
   <div class="letter" id="letter">
+    <div class="letter-stamp">PRIVATE · PERSONAL · UNRELEASED</div>
+
     <p style="color:#79243d;font-style:italic">
       Мой самый любимый,
     </p>
+
     <p>
       С днем рождения, Павизик. ♥
     </p>
+
     <p>
       Я очень счастлива,что ты есть на этой Земле.
-      Всё внутри тебя, и всё для мира общного, ибо всё 
+      Всё внутри тебя, и всё для мира общного, ибо всё
       есть любовь.
     </p>
+
     <p>
       Я надеюсь ты никогда не забываешь о том, насколько ты для меня особенный и любимый,
       сколько много ты сможешь достигнуть.
+    </p>
+
     <p>
       А я всегда буду рядом.
-    </p> 
+    </p>
+
     <p style="text-align:right;font-style:italic">
       Люблю тебя безумно, целую до бесконечности. ♥
     </p>
@@ -747,6 +847,7 @@ p {
 
   <button class="btn" onclick="go(5)">Последняя тайна? →</button>
 </section>
+
 
 <!-- FINAL -->
 <section class="page" id="page5">
