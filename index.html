@@ -303,6 +303,127 @@ p {
   p { font-size: 18px; }
   .btn { padding: 13px 20px; }
 }
+  
+.photo-archive {
+  margin: 45px auto;
+  max-width: 850px;
+}
+
+.archive-heading {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.archive-heading span,
+.photo-card span {
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #b69a70;
+}
+
+.archive-heading h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 38px;
+  color: #eadcc4;
+  margin: 12px 0;
+}
+
+.archive-heading p {
+  color: #b8a994;
+  font-style: italic;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.photo-card {
+  background: #e8dfcf;
+  padding: 10px 10px 18px;
+  transform: rotate(-1deg);
+  cursor: pointer;
+  transition: transform .3s ease, box-shadow .3s ease;
+  box-shadow: 0 8px 25px #0008;
+}
+
+.photo-card:nth-child(even) {
+  transform: rotate(1.5deg);
+}
+
+.photo-card:hover {
+  transform: rotate(0) scale(1.04);
+  box-shadow: 0 12px 35px #000b;
+}
+
+.photo-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  margin-bottom: 12px;
+}
+
+.photo-card span {
+  display: block;
+  text-align: center;
+  color: #5d4939;
+}
+
+.photo-viewer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #080609ee;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 35px;
+  cursor: zoom-out;
+}
+
+.photo-viewer.open {
+  display: flex;
+}
+
+.photo-viewer img {
+  max-width: 90%;
+  max-height: 78vh;
+  object-fit: contain;
+  border: 8px solid #e8dfcf;
+  box-shadow: 0 0 50px #000;
+}
+
+.photo-viewer span {
+  color: #c7ad83;
+  font: 11px monospace;
+  letter-spacing: 3px;
+  margin-top: 18px;
+}
+
+.photo-close {
+  position: absolute;
+  top: 20px;
+  right: 28px;
+  color: #fff;
+  background: none;
+  border: none;
+  font-size: 38px;
+  cursor: pointer;
+}
+
+@media (max-width: 500px) {
+  .photo-grid {
+    gap: 12px;
+  }
+  .photo-card {
+    padding: 7px 7px 14px;
+  }
+}
+
 </style>
 </head>
 
@@ -362,6 +483,42 @@ p {
     Several pieces of evidence suggest<br>
     that you are, in fact, quite extraordinary.
   </p>
+
+<div class="photo-archive">
+  <div class="archive-heading">
+    <span>ARCHIVE Nº 001 — PRIVATE COLLECTION</span>
+    <h2>Visual Evidence</h2>
+    <p>Some things deserve to be kept.</p>
+  </div>
+
+  <div class="photo-grid">
+    <div class="photo-card" onclick="openPhoto('photos/photo1.jpg')">
+      <img src="photos/photo1.jpg" alt="Memory 1">
+      <span>EXHIBIT Nº 01</span>
+    </div>
+
+    <div class="photo-card" onclick="openPhoto('photos/photo2.jpg')">
+      <img src="photos/photo2.jpg" alt="Memory 2">
+      <span>EXHIBIT Nº 02</span>
+    </div>
+
+    <div class="photo-card" onclick="openPhoto('photos/photo3.jpg')">
+      <img src="photos/photo3.jpg" alt="Memory 3">
+      <span>EXHIBIT Nº 03</span>
+    </div>
+
+    <div class="photo-card" onclick="openPhoto('photos/photo4.jpg')">
+      <img src="photos/photo4.jpg" alt="Memory 4">
+      <span>EXHIBIT Nº 04</span>
+    </div>
+  </div>
+</div>
+
+<div id="photoViewer" class="photo-viewer" onclick="closePhoto()">
+  <button class="photo-close" onclick="closePhoto()">×</button>
+  <img id="expandedPhoto" src="" alt="Expanded photograph">
+  <span>PRIVATE ARCHIVE · CLASSIFIED</span>
+</div>
 
   <div class="cards">
     <div class="card" onclick="reveal(0)">
@@ -696,6 +853,15 @@ window.go = function(number) {
   if (typeof burst === 'function') {
     burst();
   }
+}
+
+function openPhoto(src) {
+  document.getElementById('expandedPhoto').src = src;
+  document.getElementById('photoViewer').classList.add('open');
+}
+
+function closePhoto() {
+  document.getElementById('photoViewer').classList.remove('open');
 }
 
 </script>
