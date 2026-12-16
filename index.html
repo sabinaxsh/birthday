@@ -341,13 +341,70 @@ p {
   gap: 22px;
 }
 
+
 .photo-card {
+  position: relative;
   background: #e8dfcf;
-  padding: 10px 10px 18px;
-  transform: rotate(-1deg);
+  padding: 12px 12px 30px;
+  transform: rotate(-2deg);
   cursor: pointer;
-  transition: transform .3s ease, box-shadow .3s ease;
-  box-shadow: 0 8px 25px #0008;
+  transition: transform .4s ease, box-shadow .4s ease;
+  box-shadow:
+    0 8px 25px #0008,
+    0 2px 5px #0005;
+  border: 1px solid #c9b99e;
+}
+
+.photo-card:nth-child(2) {
+  transform: rotate(2.5deg) translateY(12px);
+}
+
+.photo-card:nth-child(3) {
+  transform: rotate(1.5deg) translateY(-5px);
+}
+
+.photo-card:nth-child(4) {
+  transform: rotate(-2.5deg) translateY(10px);
+}
+
+.photo-card:hover {
+  transform: rotate(0deg) translateY(-8px) scale(1.04);
+  box-shadow: 0 18px 40px #000b;
+  z-index: 5;
+}
+
+.photo-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  margin-bottom: 14px;
+  filter: sepia(12%) contrast(1.04);
+}
+
+.photo-card span {
+  display: block;
+  text-align: center;
+  color: #5d4939;
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.photo-card::after {
+  content: "PRIVATE COLLECTION";
+  position: absolute;
+  bottom: 7px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  font-family: monospace;
+  font-size: 7px;
+  letter-spacing: 2px;
+  color: #947c5d;
+  opacity: .75;
+}
+
 }
 
 .photo-card:nth-child(even) {
