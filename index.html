@@ -714,6 +714,126 @@ p {
   }
 }
 
+.birthday-cake {
+  position: relative;
+  width: 260px;
+  height: 210px;
+  margin: 55px auto 25px;
+}
+
+.cake-bottom,
+.cake-middle,
+.cake-top {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #e8dfcf;
+  border-radius: 12px 12px 7px 7px;
+  box-shadow: inset 0 -8px 0 #c9b99e, 0 8px 15px #0006;
+}
+
+.cake-bottom {
+  width: 250px;
+  height: 65px;
+  bottom: 20px;
+}
+
+.cake-middle {
+  width: 195px;
+  height: 55px;
+  bottom: 85px;
+}
+
+.cake-top {
+  width: 135px;
+  height: 45px;
+  bottom: 140px;
+}
+
+.cake-bottom::before,
+.cake-middle::before,
+.cake-top::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 13px;
+  border-radius: 50%;
+  background: #f4eadb;
+}
+
+.candle {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: 185px;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 48px;
+  background: repeating-linear-gradient(
+    45deg,
+    #79243d,
+    #79243d 5px,
+    #e8dfcf 5px,
+    #e8dfcf 9px
+  );
+  cursor: pointer;
+}
+
+.wick {
+  position: absolute;
+  width: 2px;
+  height: 9px;
+  background: #49382d;
+  top: -8px;
+  left: 5px;
+}
+
+.flame {
+  position: absolute;
+  width: 15px;
+  height: 23px;
+  background: #e8a94b;
+  border-radius: 50% 50% 45% 45%;
+  top: -29px;
+  left: -1px;
+  box-shadow: 0 0 20px #e8a94b, 0 0 40px #e8a94b88;
+  animation: flicker .8s infinite alternate;
+}
+
+@keyframes flicker {
+  from { transform: scale(1) rotate(-4deg); }
+  to { transform: scale(.85) rotate(4deg); }
+}
+
+.cake-hint {
+  position: absolute;
+  bottom: -15px;
+  width: 100%;
+  font: 9px monospace;
+  letter-spacing: 2px;
+  color: #b69a70;
+}
+
+.wish-message {
+  display: none;
+  color: #c8a879;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 25px;
+  font-style: italic;
+  animation: wishAppear 1s ease forwards;
+}
+
+.wish-message.show {
+  display: block;
+}
+
+@keyframes wishAppear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 </style>
 </head>
 
@@ -957,6 +1077,21 @@ p {
     </h2>
 
     <div class="ornament">✦</div>
+    
+<div class="birthday-cake" id="birthdayCake">
+  <div class="candle" onclick="blowCandle(event)">
+    <div class="flame" id="candleFlame"></div>
+    <div class="wick"></div>
+  </div>
+  <div class="cake-top"></div>
+  <div class="cake-middle"></div>
+  <div class="cake-bottom"></div>
+  <p class="cake-hint">MAKE A WISH · TAP THE CANDLE</p>
+</div>
+
+<p id="wishMessage" class="wish-message">
+  May all your wishes find their way to you. ♥
+</p>
 
     <button class="btn final-button" onclick="celebrate()">
       Всегда ♥
@@ -1110,7 +1245,14 @@ function celebrate() {
   document.querySelector('#page5 h2').textContent =
     'САМЫЙ ЛЮБИМЫЙ ♥';
 }
-  
+  function blowCandle(event) {
+  event.stopPropagation();
+
+  document.getElementById('candleFlame').style.display = 'none';
+  document.getElementById('wishMessage').classList.add('show');
+
+  celebrate();
+}
 // REAL RUNAWAY BUTTON
 const runawayButton = document.getElementById('runaway');
 let dodgeCount = 0;
