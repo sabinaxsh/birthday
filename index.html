@@ -334,10 +334,29 @@ p {
   font-style: italic;
 }
 
-.photo-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
+
+<div class="photo-grid">
+  <div class="photo-card" onclick="openPhoto('photo1.jpg')">
+    <img src="photo1.jpg" alt="Memory 1">
+    <span>EXHIBIT Nº 01</span>
+  </div>
+
+  <div class="photo-card" onclick="openPhoto('photo2.jpg')">
+    <img src="photo2.jpg" alt="Memory 2">
+    <span>EXHIBIT Nº 02</span>
+  </div>
+
+  <div class="photo-card" onclick="openPhoto('photo3.jpg')">
+    <img src="photo3.jpg" alt="Memory 3">
+    <span>EXHIBIT Nº 03</span>
+  </div>
+
+  <div class="photo-card" onclick="openPhoto('photo4.jpg')">
+    <img src="photo4.jpg" alt="Memory 4">
+    <span>EXHIBIT Nº 04</span>
+  </div>
+</div>
+
 }
 
 .photo-card {
