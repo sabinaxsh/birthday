@@ -317,15 +317,15 @@ p {
   <div class="book">
     <div class="eyebrow">A highly classified birthday archive</div>
     <div class="ornament">♥</div>
-    <h1>The Department<br>of <em>You</em></h1>
+    <h1>Твой<br>счастливый<em>денёчек</em></h1>
     <p>
-      An extremely important person<br>
-      was born on this day.
+      Очень важный человечек<br>
+      был рождён сегодня.
     </p>
     <div class="ornament">✦</div>
-    <p class="small">ESTABLISHED ON YOUR BIRTHDAY</p>
+    <p class="small">НАЖИМАЙ КНОПОЧКУ</p>
     <button class="btn" onclick="go(1)">
-      Enter the archive →
+      СЮДА →
     </button>
     <div class="footer">Strictly confidential. Mostly.</div>
   </div>
@@ -666,6 +666,25 @@ if (runawayButton) {
       dodgeButton();
     }
   });
+}
+
+function go(number) {
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+    page.style.display = 'none';
+  });
+
+  const nextPage = document.getElementById('page' + number);
+
+  if (nextPage) {
+    nextPage.style.display = 'block';
+    nextPage.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  if (typeof burst === 'function') {
+    burst();
+  }
 }
 
 </script>
