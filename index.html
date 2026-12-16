@@ -523,6 +523,33 @@ p {
 .photo-card:nth-child(4) img {
   filter: grayscale(12%) sepia(18%) contrast(1.05);
 }
+
+.archive-note {
+  background: #e8dfcf;
+  color: #49382d;
+  width: min(420px, 85vw);
+  padding: 18px 22px;
+  margin-top: 18px;
+  box-shadow: 0 8px 25px #0008;
+  transform: rotate(-1deg);
+  text-align: center;
+}
+
+.archive-note span {
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #8e3038;
+}
+
+.archive-note p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-style: italic;
+  margin: 12px 0 0;
+  line-height: 1.4;
+}
+
 </style>
 </head>
 
@@ -591,30 +618,35 @@ p {
   </div>
 
   <div class="photo-grid">
-  <div class="photo-card" onclick="openPhoto('photo1.jpg')">
+  <div class="photo-card" onclick="openPhoto('photo1.jpg', 0)">
     <img src="photo1.jpg" alt="Memory 1">
     <span>Здесь спит</span>
   </div>
 
-  <div class="photo-card" onclick="openPhoto('photo2.jpg')">
+  <div class="photo-card" onclick="openPhoto('photo2.jpg', 1)">
     <img src="photo2.jpg" alt="Memory 2">
     <span>Тут важный</span>
   </div>
 
-  <div class="photo-card" onclick="openPhoto('photo3.jpg')">
+  <div class="photo-card" onclick="openPhoto('photo3.jpg', 2)">
     <img src="photo3.jpg" alt="Memory 3">
     <span>Sexy as hell</span>
   </div>
 
-  <div class="photo-card" onclick="openPhoto('photo4.jpg')">
+  <div class="photo-card" onclick="openPhoto('photo4.jpg', 3)">
     <img src="photo4.jpg" alt="Memory 4">
     <span>Мой Павизик</span>
   </div>
 </div>
 
+
 <div id="photoViewer" class="photo-viewer" onclick="closePhoto()">
-  <button class="photo-close" onclick="closePhoto()">×</button>
+  <button class="photo-close" onclick="event.stopPropagation(); closePhoto()">×</button>
   <img id="expandedPhoto" src="" alt="Expanded photograph">
+  <div class="archive-note" onclick="event.stopPropagation()">
+    <span id="archiveNoteLabel">PERSONAL NOTE · Nº 001</span>
+    <p id="archiveNoteText">Your personal words go here.</p>
+  </div>
   <span>PRIVATE ARCHIVE · CLASSIFIED</span>
 </div>
 
@@ -934,10 +966,35 @@ window.go = function(number) {
   }
 }
 
-function openPhoto(src) {
+
+const archiveNotes = [
+  {
+    label: "PERSONAL NOTE · Nº 001",
+    text: "Здесь будет твой текст к первой фотографии."
+  },
+  {
+    label: "PERSONAL NOTE · Nº 002",
+    text: "Здесь будет твой текст ко второй фотографии."
+  },
+  {
+    label: "PERSONAL NOTE · Nº 003",
+    text: "Здесь будет твой текст к третьей фотографии."
+  },
+  {
+    label: "PERSONAL NOTE · Nº 004",
+    text: "Здесь будет твой текст к четвёртой фотографии."
+  }
+];
+
+function openPhoto(src, index) {
   document.getElementById('expandedPhoto').src = src;
+  document.getElementById('archiveNoteLabel').textContent =
+    archiveNotes[index].label;
+  document.getElementById('archiveNoteText').textContent =
+    archiveNotes[index].text;
   document.getElementById('photoViewer').classList.add('open');
 }
+
 
 function closePhoto() {
   document.getElementById('photoViewer').classList.remove('open');
