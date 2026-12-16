@@ -635,6 +635,85 @@ p {
   }
 }
 
+.final-frame {
+  max-width: 760px;
+  margin: 20px auto;
+  padding: 55px 30px;
+  position: relative;
+  text-align: center;
+  border: 1px solid #8e714f;
+  outline: 1px solid #8e714f;
+  outline-offset: 8px;
+  background:
+    radial-gradient(ellipse at center, #39152255, transparent 75%);
+}
+
+.final-frame::before,
+.final-frame::after {
+  content: "✦";
+  position: absolute;
+  color: #b69a70;
+  font-size: 22px;
+}
+
+.final-frame::before {
+  top: 12px;
+  left: 15px;
+}
+
+.final-frame::after {
+  bottom: 12px;
+  right: 15px;
+}
+
+.final-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(65px, 11vw, 105px);
+  line-height: .85;
+  color: #eadcc4;
+  margin: 35px 0;
+  text-shadow: 0 0 30px #8e303844;
+}
+
+.final-title em {
+  color: #b69a70;
+  font-weight: 400;
+}
+
+.final-divider {
+  color: #b69a70;
+  letter-spacing: 5px;
+  margin: 35px 0;
+}
+
+.final-message {
+  color: #c8a879;
+  font-size: clamp(24px, 5vw, 38px);
+  margin: 35px 0;
+}
+
+.final-button {
+  margin-top: 25px;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.final-button:hover {
+  transform: scale(1.07);
+  box-shadow: 0 0 25px #8e303866;
+}
+
+.final-frame .footer {
+  margin-top: 35px;
+  letter-spacing: 3px;
+  color: #b69a70;
+}
+
+@media (max-width: 500px) {
+  .final-frame {
+    padding: 40px 18px;
+  }
+}
+
 </style>
 </head>
 
@@ -850,26 +929,46 @@ p {
 
 
 <!-- FINAL -->
+
 <section class="page" id="page5">
-  <div class="eyebrow">Финалочка </div>
-  <div class="ornament">♥ ♥ ♥</div>
-  <h1>Happy<br><em>Birthday.</em></h1>
-  <p>
-    Ещё один год, в течение которого ты остаёшься
-    самым чудесным.
-  </p>
-  <p>
-    И что уж вне всяких сомнений...
-  </p>
-  <h2><em>Любим мной до безумия.</em></h2>
-  <div class="ornament">✦</div>
-  <button class="btn" onclick="celebrate()">
-    Всегда ♥
-  </button>
-  <div class="footer">
-    Прям всегда.
+  <div class="final-frame">
+
+    <div class="eyebrow">Финалочка</div>
+
+    <div class="ornament">♥ ♥ ♥</div>
+
+    <h1 class="final-title">
+      Happy<br><em>Birthday.</em>
+    </h1>
+
+    <div class="final-divider">✦ ───────── ✦</div>
+
+    <p>
+      Ещё один год, в течение которого ты остаёшься
+      самым чудесным.
+    </p>
+
+    <p>
+      И что уж вне всяких сомнений...
+    </p>
+
+    <h2 class="final-message">
+      <em>Любим мной до безумия.</em>
+    </h2>
+
+    <div class="ornament">✦</div>
+
+    <button class="btn final-button" onclick="celebrate()">
+      Всегда ♥
+    </button>
+
+    <div class="footer">
+      Прям всегда.
+    </div>
+
   </div>
 </section>
+
 
 </main>
 
