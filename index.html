@@ -341,10 +341,9 @@ p {
     <button class="choice" onclick="answer(true)">
       Obviously. I'm the main character.
     </button>
-    <button class="choice" id="runaway"
-      onclick="runAway()">
-      No idea. What's happening?
-    </button>
+    <button class="choice" id="runaway">
+  NO, I DON'T ♥
+</button>
     <button class="choice" onclick="answer(true)">
       Is this about me being ridiculously handsome?
     </button>
@@ -533,15 +532,67 @@ function answer(correct) {
   burst();
 }
 
-function runAway() {
-  const btn = document.getElementById('runaway');
-  btn.textContent = "Nice try. You know it's your birthday.";
-  btn.style.transform = 'translateX(18px) rotate(2deg)';
+
+const runaway = document.getElementById('runaway');
+const stage = runaway.parentElement;
+
+let escapeCount = 0;
+let isEscaping = false;
+
+function escapeButton() {
+  if (isEscaping) return;
+
+  isEscaping = true;
+  escapeCount++;
+
+  const messages = [
+    "Nice try.",
+    "Absolutely not.",
+    "You really thought?",
+    "I'm faster than your doubts.",
+    "JUST SAY YES ♥"
+  ];
+
+  runaway.textContent =
+    messages[Math.min(escapeCount - 1, messages.length - 1)];
+
+  const maxX = Math.max(0, stage.clientWidth - runaway.offsetWidth);
+  const maxY = 180;
+
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY - 60;
+
+  runaway.style.position = 'relative';
+  runaway.style.zIndex = '5';
+  runaway.style.transition = 'transform 0.25s ease-out';
+  runaway.style.transform =
+    `translate(${x - (stage.clientWidth - runaway.offsetWidth)/2}px, ${y}px) rotate(${Math.random()*20-10}deg)`;
+
+  if (escapeCount >= 5) {
+    document.getElementById('feedback').textContent =
+      "The button has officially resigned. ♥";
+  }
+
+  setTimeout(() => {
+    isEscaping = false;
+  }, 280);
+}
+
+// Desktop: escape when the cursor approaches
+runaway.addEventListener('pointerenter', escapeButton);
+
+// Mobile: escape on touch
+runaway.addEventListener('pointerdown', (event) => {
+  event.preventDefault();
+  escapeButton();
+});
+
+// Eventually surrender
+runaway.addEventListener('click', () => {
   document.getElementById('feedback').textContent =
-    "The evidence is overwhelming.";
-  document.getElementById('nextQuiz').style.display =
-    'inline-block';
-  burst();
+    "Fine. You win. But we both know the answer. ♥";
+});
+
 }
 
 function reveal(i) {
@@ -580,6 +631,43 @@ function celebrate() {
   document.querySelector('#page5 h2').textContent =
     'FOREVER FAVOURITE ♥';
 }
+  
+// REAL RUNAWAY BUTTON
+const runawayButton = document.getElementById('runaway');
+let dodgeCount = 0;
+
+if (runawayButton) {
+  const stage = runawayButton.parentElement;
+  stage.style.position = 'relative';
+  stage.style.minHeight = '150px';
+
+  function dodgeButton() {
+    if (dodgeCount >= 7) {
+      runawayButton.textContent = 'Okay, you caught me ♥';
+      runawayButton.style.transform = 'none';
+      return;
+    }
+
+    dodgeCount++;
+
+    const maxX = Math.max(0, stage.clientWidth - runawayButton.offsetWidth);
+    const maxY = Math.max(0, stage.clientHeight - runawayButton.offsetHeight);
+
+    runawayButton.style.position = 'absolute';
+    runawayButton.style.left = Math.random() * maxX + 'px';
+    runawayButton.style.top = Math.random() * maxY + 'px';
+    runawayButton.style.transition = 'left .2s ease, top .2s ease';
+  }
+
+  runawayButton.addEventListener('pointerenter', dodgeButton);
+  runawayButton.addEventListener('pointerdown', (event) => {
+    if (dodgeCount < 7) {
+      event.preventDefault();
+      dodgeButton();
+    }
+  });
+}
+
 </script>
 </body>
 </html>
