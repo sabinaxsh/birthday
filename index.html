@@ -43,7 +43,7 @@ button {
   left: 0;
   height: 2px;
   width: 0;
-  background: var(--gold);
+  background: var(--ld);
   z-index: 20;
   transition: width .5s;
 }
@@ -95,7 +95,7 @@ main {
 
 .eyebrow {
   font-family: 'Special Elite', monospace;
-  color: var(--gold);
+  color: var(--ld);
   font-size: 11px;
   letter-spacing: 3px;
   text-transform: uppercase;
@@ -239,7 +239,7 @@ p {
 .hidden-message {
   display: none;
   padding: 17px;
-  border: 1px dashed var(--gold);
+  border: 1px dashed var(--ld);
   margin-top: 10px;
   color: var(--cream);
   font-size: 18px;
@@ -290,7 +290,7 @@ p {
 }
 
 #counter {
-  color: var(--gold);
+  color: var(--ld);
   font-family: 'Special Elite', monospace;
   font-size: 12px;
 }
@@ -667,12 +667,24 @@ if (runawayButton) {
   });
 }
 
-function go(number) {
+window.go = function(number) {
   document.querySelectorAll('.page').forEach(page => {
     page.classList.remove('active');
     page.style.display = 'none';
   });
 
+  const nextPage = document.getElementById('page' + number);
+
+  if (nextPage) {
+    nextPage.style.display = 'block';
+    nextPage.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  if (typeof burst === 'function') {
+    burst();
+  }
+};
   const nextPage = document.getElementById('page' + number);
 
   if (nextPage) {
