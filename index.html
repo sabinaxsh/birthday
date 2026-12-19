@@ -994,57 +994,71 @@ p {
     transform: translate(-50%, -75%) scale(1.5) rotate(100deg);
   }
 }
+  
+/* NIGHT MODE BUTTON */
 
-/* VINTAGE FILM OVERLAY */
-
-body {
-  position: relative;
+#nightToggle {
+  position: fixed;
+  z-index: 99999;
+  top: 22px;
+  right: 22px;
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  border: 1px solid #8e3038;
+  background: #171313;
+  color: #d6b77c;
+  font-size: 24px;
+  cursor: pointer;
+  box-shadow: 0 3px 15px #0008;
+  transition: background 0.3s, transform 0.3s;
 }
 
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 9000;
-  pointer-events: none;
-  opacity: 0.13;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
-  animation: filmGrain 0.2s steps(2) infinite;
+#nightToggle:hover {
+  background: #79243d;
+  transform: rotate(-15deg);
 }
 
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 8999;
-  pointer-events: none;
+/* NIGHT MODE COLORS */
+
+body.night-mode {
+  background-color: #08090f;
+  color: #d7d1c5;
+}
+
+body.night-mode::after {
   background:
     radial-gradient(
       ellipse at center,
-      transparent 48%,
-      rgba(0, 0, 0, 0.22) 100%
+      transparent 35%,
+      rgba(0, 0, 12, 0.55) 100%
     );
-  animation: filmFlicker 5s ease-in-out infinite;
 }
 
-@keyframes filmGrain {
-  0% { transform: translate(0, 0); }
-  25% { transform: translate(-1%, 1%); }
-  50% { transform: translate(1%, -1%); }
-  75% { transform: translate(-1%, -1%); }
-  100% { transform: translate(0, 0); }
+body.night-mode .music-player {
+  background: #0d0e17;
+  border-color: #625078;
 }
 
-@keyframes filmFlicker {
-  0%, 100% { opacity: 0.75; }
-  50% { opacity: 1; }
+body.night-mode #nightToggle {
+  background: #111321;
+  border-color: #625078;
+  color: #e4d7a5;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  body::before,
-  body::after {
-    animation: none;
-  }
+/* NIGHT SKY */
+
+.night-star {
+  position: fixed;
+  z-index: 1;
+  pointer-events: none;
+  color: #d6c9a5;
+  animation: nightTwinkle 3s ease-in-out infinite alternate;
+}
+
+@keyframes nightTwinkle {
+  from { opacity: 0.25; }
+  to { opacity: 0.9; }
 }
 
 </style>
@@ -1616,6 +1630,41 @@ function toggleMusic() {
   }
 }
   
+/* NIGHT MODE */
+function toggleNightMode() {
+  const active = document.body.classList.toggle('night-mode');
+  const button = document.getElementById('nightToggle');
+
+  button.textContent = active ? '☀' : '☾';
+  button.setAttribute(
+    'aria-label',
+    active ? 'Switch to day mode' : 'Switch to night mode'
+  );
+
+  if (active) {
+    createNightStars();
+  } else {
+    document.querySelectorAll('.night-star').forEach(star => star.remove());
+  }
+}
+
+function createNightStars() {
+  if (document.querySelector('.night-star')) return;
+
+  for (let i = 0; i < 35; i++) {
+    const star = document.createElement('span');
+    star.className = 'night-star';
+    star.textContent = Math.random() > 0.5 ? '✦' : '·';
+
+    star.style.left = Math.random() * 100 + 'vw';
+    star.style.top = Math.random() * 100 + 'vh';
+    star.style.fontSize = (Math.random() * 8 + 5) + 'px';
+    star.style.animationDelay = Math.random() * 3 + 's';
+
+    document.body.appendChild(star);
+  }
+}
+
 /* STARDUST CURSOR */
 (() => {
   if (
@@ -1641,6 +1690,10 @@ function toggleMusic() {
     setTimeout(() => star.remove(), 750);
   });
 })();
+
+<button id="nightToggle" type="button" onclick="toggleNightMode()" aria-label="Toggle night mode">
+  ☾
+</button>
 
 </script>
 <div class="music-player">
