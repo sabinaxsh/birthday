@@ -963,6 +963,38 @@ p {
   }
 }
 
+/* GOLDEN HEART CURSOR */
+@media (pointer: fine) {
+  body,
+  body * {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 27 C13 24 3 17 3 10 C3 3 12 2 16 9 C20 2 29 3 29 10 C29 17 19 24 16 27Z' fill='%23c8a879' stroke='%2379243d' stroke-width='1.5'/%3E%3C/svg%3E") 16 16, auto !important;
+  }
+}
+
+/* STAR TRAIL */
+.cursor-star {
+  position: fixed;
+  z-index: 99998;
+  pointer-events: none;
+  color: #d6b77c;
+  font-size: 11px;
+  line-height: 1;
+  transform: translate(-50%, -50%);
+  animation: starFade 750ms ease-out forwards;
+  text-shadow: 0 0 8px #d6b77c;
+}
+
+@keyframes starFade {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.5) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -75%) scale(1.5) rotate(100deg);
+  }
+}
+
 </style>
 </head>
 
@@ -1531,6 +1563,33 @@ function toggleMusic() {
     player.classList.remove('playing');
   }
 }
+  
+/* STARDUST CURSOR */
+(() => {
+  if (
+    !window.matchMedia('(pointer: fine)').matches ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) return;
+
+  let lastStar = 0;
+
+  document.addEventListener('pointermove', (event) => {
+    if (Date.now() - lastStar < 65) return;
+    lastStar = Date.now();
+
+    const star = document.createElement('span');
+    star.className = 'cursor-star';
+    star.textContent = Math.random() > 0.5 ? '✦' : '✧';
+
+    star.style.left = event.clientX + 'px';
+    star.style.top = event.clientY + 'px';
+
+    document.body.appendChild(star);
+
+    setTimeout(() => star.remove(), 750);
+  });
+})();
+
 </script>
 <div class="music-player">
   <span class="music-note vinyl-record"></span>
