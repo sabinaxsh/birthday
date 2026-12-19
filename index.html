@@ -956,6 +956,25 @@ p {
 .music-player.playing .vinyl-record {
   animation: vinylSpin 3s linear infinite;
 }
+  .music-player {
+  position: fixed;
+  z-index: 99999;
+}
+
+.music-player button {
+  position: relative;
+  z-index: 100000;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.vinyl-record {
+  pointer-events: none;
+}
+
+.music-player.playing .vinyl-record {
+  animation: vinylSpin 3s linear infinite;
+}
 </style>
 </head>
 
@@ -1506,22 +1525,24 @@ function toggleMusic() {
   const music = document.getElementById('backgroundMusic');
   const button = document.getElementById('musicToggle');
   const status = document.getElementById('musicStatus');
+  const player = document.querySelector('.music-player');
 
   if (music.paused) {
     music.play().then(() => {
-  button.textContent = 'Ⅱ';
-  status.textContent = 'NOW PLAYING · PRIVATE TRACK';
-  document.querySelector('.music-player').classList.add('playing');
-})
-    }).catch(() => {
-      status.textContent = 'COULD NOT PLAY TRACK';
+      button.textContent = 'Ⅱ';
+      status.textContent = 'NOW PLAYING · PRIVATE TRACK';
+      player.classList.add('playing');
+    }).catch(error => {
+      console.log(error);
+      status.textContent = 'PLAYBACK ERROR';
     });
   } else {
     music.pause();
     button.textContent = '▶';
     status.textContent = 'PAUSED · PRIVATE TRACK';
-    document.querySelector('.music-player').classList.remove('playing');
+    player.classList.remove('playing');
   }
+}
 }
 </script>
 <div class="music-player">
