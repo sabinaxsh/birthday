@@ -864,6 +864,66 @@ p {
     opacity: 0;
   }
 }
+.music-player {
+  position: fixed;
+  z-index: 999;
+  bottom: 22px;
+  right: 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 17px;
+  background: #171313;
+  border: 1px solid #8e3038;
+  box-shadow: 0 5px 25px #0009;
+  color: #e8dfcf;
+  max-width: calc(100vw - 30px);
+}
+
+.music-note {
+  font-size: 25px;
+  color: #c8a879;
+}
+
+.music-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.music-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px;
+}
+
+.music-status {
+  font: 8px monospace;
+  letter-spacing: 1px;
+  color: #b69a70;
+}
+
+#musicToggle {
+  background: transparent;
+  color: #c8a879;
+  border: 1px solid #8e3038;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+#musicToggle:hover {
+  background: #79243d;
+}
+
+@media(max-width:500px) {
+  .music-player {
+    bottom: 12px;
+    right: 12px;
+    padding: 9px 12px;
+  }
+}
 </style>
 </head>
 
@@ -1410,7 +1470,38 @@ window.go = function(number) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 };
-</script>
+function toggleMusic() {
+  const music = document.getElementById('backgroundMusic');
+  const button = document.getElementById('musicToggle');
+  const status = document.getElementById('musicStatus');
 
+  if (music.paused) {
+    music.play().then(() => {
+      button.textContent = 'Ⅱ';
+      status.textContent = 'NOW PLAYING · PRIVATE TRACK';
+    }).catch(() => {
+      status.textContent = 'COULD NOT PLAY TRACK';
+    });
+  } else {
+    music.pause();
+    button.textContent = '▶';
+    status.textContent = 'PAUSED · PRIVATE TRACK';
+  }
+}
+</script>
+<div class="music-player">
+  <span class="music-note">♫</span>
+
+  <div class="music-info">
+    <span class="music-title">Navai — Дай знать</span>
+    <span class="music-status" id="musicStatus">PAUSED · PRIVATE TRACK</span>
+  </div>
+
+  <button id="musicToggle" onclick="toggleMusic()">▶</button>
+
+  <audio id="backgroundMusic" loop>
+    <source src="song.mp3" type="audio/mpeg">
+  </audio>
+</div>
 </body>
 </html>
